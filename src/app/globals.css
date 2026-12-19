@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Tokens ───────────────────────── */
+@theme {
+  --color-void: #030405;
+  --color-ink-950: #06070a;
+  --color-ink-900: #0a0c10;
+  --color-ink-850: #0e1116;
+  --color-ink-800: #141820;
+  --color-ink-700: #1d222c;
+  --color-line: rgb(255 255 255 / 0.075);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-fg: #eef2f8;
+  --color-fg-soft: #c9d0dc;
+  --color-muted: #8d96a6;
+  --color-subtle: #5f6776;
+  --color-blue: #3a78ff;
+  --color-blue-bright: #8db6ff;
+  --color-red: #e3263e;
+  --color-red-deep: #a8162b;
+
+  --font-display: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --radius-panel: 18px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-fg);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-blue);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue-bright);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.6vw, 2.25rem);
+  }
+
+  /* Dark panel: the core bento surface. */
+  .panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--color-line);
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.025), transparent 60%),
+      linear-gradient(180deg, var(--color-ink-900), var(--color-ink-950));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.035),
+      0 30px 60px -40px rgb(0 0 0 / 0.8);
+  }
+
+  /* Tile inside a panel. */
+  .tile {
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid var(--color-line);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.008));
+    transition:
+      border-color 0.35s var(--ease-out-soft),
+      background-color 0.35s var(--ease-out-soft);
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    border-color: rgb(141 182 255 / 0.32);
+    background-color: rgb(58 120 255 / 0.05);
+  }
+
+  /* Eyebrow label with a red square marker. */
+  .eyebrow {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--color-red);
+    flex: none;
+  }
+
+  /* Editorial display type: light weight, bold emphasis. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+  .display strong,
+  .display b {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  /* Square red full stop, echoing the wordmark. */
+  .red-dot {
+    display: inline-block;
+    width: 0.15em;
+    height: 0.15em;
+    margin-left: 0.05em;
+    background: var(--color-red);
+    vertical-align: baseline;
+  }
+
+  /* Pill button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 3rem;
+    padding-inline: 1.35rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s var(--ease-out-soft),
+      color 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft);
+  }
+  .btn-outline {
+    border: 1px solid rgb(255 255 255 / 0.32);
+    color: var(--color-fg);
+    background: rgb(255 255 255 / 0.02);
+  }
+  .btn-outline:hover {
+    background: var(--color-fg);
+    color: var(--color-void);
+    border-color: var(--color-fg);
+  }
+  .btn-solid {
+    background: var(--color-fg);
+    color: var(--color-void);
+    border: 1px solid var(--color-fg);
+  }
+  .btn-solid:hover {
+    background: #fff;
+  }
+  .btn-sm {
+    height: 2.5rem;
+    padding-inline: 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  /* Arrow nudge on hover for any element with .arrow-host */
+  .arrow-host .arrow {
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .arrow-host:hover .arrow,
+  .arrow-host:focus-visible .arrow {
+    transform: translate(2px, -2px);
+  }
+  .arrow-host:hover .arrow-right,
+  .arrow-host:focus-visible .arrow-right {
+    transform: translateX(3px);
+  }
+
+  /* Underline link */
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-out-soft), color 0.3s;
+    padding-bottom: 2px;
+  }
+  .link-u:hover,
+  .link-u[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Corner crosshairs used on framed visuals */
+  .crosshair {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+  .crosshair::before,
+  .crosshair::after {
+    content: "";
+    position: absolute;
+    background: rgb(255 255 255 / 0.35);
+  }
+  .crosshair::before {
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+  }
+  .crosshair::after {
+    top: 50%;
+    left: 0;
+    height: 1px;
+    width: 100%;
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--color-line-strong);
+    background: rgb(255 255 255 / 0.02);
+    padding: 0.85rem 1rem;
+    color: var(--color-fg);
+    font-size: 1rem;
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+  .field::placeholder {
+    color: var(--color-subtle);
+  }
+  .field:hover {
+    border-color: rgb(255 255 255 / 0.24);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-blue-bright);
+    background: rgb(58 120 255 / 0.05);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-red);
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%238d96a6' stroke-width='1.4' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+  select.field option {
+    background: var(--color-ink-850);
+    color: var(--color-fg);
+  }
+}
+
+/* ───────────────────────── Motion ───────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Pixel-field glint: the bright cells of an animated field gently pulse. */
+@keyframes glint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+.pixel-glint {
+  opacity: 0;
+  will-change: opacity;
+  animation: glint 6.5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+[data-visible] > .pixel-glint {
+  animation-play-state: running;
+}
+
+.enter {
+  animation: rise 1s var(--ease-out-soft) both;
+}
+.enter-fade {
+  animation: fade 1.6s var(--ease-out-soft) both;
+}
+
+/* Scroll reveal: content is only hidden when JS is running. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .pixel-glint {
+    animation: none !important;
+    opacity: 0;
+  }
+}
