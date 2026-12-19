@@ -9,3 +9,9 @@ next-env.d.ts
 .claude/settings.local.json
 test-results/
 screenshots/
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars*
+cloudflare-env.d.ts

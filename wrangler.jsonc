@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker connected in the Cloudflare dashboard (Workers Builds).
+  "name": "main-website",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // OpenNext's self-reference: must point at this Worker's own name.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "main-website"
+    }
+  ],
+  // Image optimization for next/image.
+  "images": {
+    "binding": "IMAGES"
+  },
+  // Keep variables set in the dashboard; deploys must not wipe them. (Secrets are never removed by a deploy.)
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  }
+}
